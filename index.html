@@ -1,46 +1,69 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OVITO and ParaView | E584 Scientific Visualization</title>
-  <style>
-    :root {
-      --crimson: #990000;
-      --cream: #edebeb;
-      --panel: #ffffff;
-      --green: #056e41;
-      --ink: #252525;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: var(--ink); background: var(--cream); }
-    main { max-width: 56rem; margin: 0 auto; padding: 1.25rem; }
-    header { background: var(--crimson); color: var(--cream); padding: 1.5rem; border-radius: .4rem; }
-    h1 { font-size: clamp(1.5rem, 4vw, 2.25rem); line-height: 1.2; margin: 0 0 .5rem; }
-    h2 { color: var(--green); font-size: 1.3rem; margin-top: 0; }
-    header p { margin: .25rem 0 0; }
-    section { margin-top: 1rem; background: var(--panel); padding: 1.25rem; border: 1px solid var(--crimson); border-radius: .4rem; }
-    section p:last-child { margin-bottom: 0; }
-    footer { margin-top: 1.5rem; font-size: .9rem; }
-    a { color: var(--green); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparing OVITO and ParaView | John Burgoon</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4f2;color:#222629;font:1rem/1.5 system-ui,sans-serif}
+main{max-width:62rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}
+header{border-top:6px solid #900;padding:1.4rem 0}
+small{font-size:.84rem;color:#900;font-weight:700;letter-spacing:.05em}
+h1,h2{line-height:1.14;margin:.45rem 0}
+h1{font-size:clamp(2rem,5vw,3.15rem);letter-spacing:-.04em}
+h2{color:#006640;font-size:1.55rem}
+p{margin:.6rem 0}
+header p{font-size:1.12rem;max-width:45em}
+a{color:#005d3a;text-underline-offset:.2em}
+a:hover{color:#900}
+a:focus-visible{outline:3px solid #900;outline-offset:3px}
+img,video{display:block;width:100%;height:auto;background:white}
+section{margin-bottom:1.6rem}
+section>p{max-width:50rem}
+.files{border-top:1px solid #c6c6c0}
+.files a{display:flex;justify-content:space-between;gap:1em;align-items:center;padding:.95rem 0;border-bottom:1px solid #c6c6c0;font-weight:650;text-decoration:none}
+.files span{text-decoration:underline;text-underline-offset:.2em}
+.files em{font-weight:400;font-style:normal;font-size:.88rem;color:#555;white-space:nowrap}
+footer{font-size:.9rem;color:#454545}
+button{font:inherit;color:white;background:#006640;border:0;border-radius:.3rem;padding:.5rem .85rem;cursor:pointer}
+button:disabled{opacity:.65}
+#progress{font-size:.875rem}
+</style>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Using OVITO and ParaView for Scientific Visualization</h1>
-      <p>Simulated ion strikes on a power MOSFET</p>
-      <p>E584 Scientific Visualization &middot; Fall 2026</p>
-    </header>
-    <section>
-      <h2>About the project</h2>
-      <p>Comparing visualization tools for device-scale TCAD and atomistic molecular dynamics simulations.</p>
-    </section>
-    <section>
-      <h2>Poster and supporting material</h2>
-      <p>The poster, animations and visualization resources will be added here as they become available for public release.</p>
-    </section>
-    <footer><a href="https://github.com/noogrub/sciviz-mosfet">Project repository</a></footer>
-  </main>
+<main>
+<header>
+<small>E584 · SCIENTIFIC VISUALIZATION · FALL 2026</small>
+<h1>Comparing OVITO and ParaView</h1>
+<p>How do you follow individual atoms and map the electric field across a power MOSFET? I used a simulated ion strike in silicon carbide to compare the two tools.</p>
+<b>John Burgoon</b> · Indiana University
+</header>
+<section>
+<h2>Thermal spike and atomic displacement in 4H-SiC</h2>
+<p>Watch the crystal cool on the left as the count on the right grows. Each atom stays visible once its number of neighbors changes, even if it later regains four neighbors.</p>
+<video controls playsinline preload="metadata" width="3840" height="2160" poster="spike.jpg" aria-label="Simulation of the first 100 picoseconds after an ion strike" src="spike_hd.mp4"></video>
+<p>34 seconds · <a href="spike_hd.mp4" download>Download HD</a> (MP4, 9 MB)</p>
+<button type="button" id="prepare" hidden>Prepare 4K download (65 MB)</button>
+<a id="original" hidden download="spike_dual_final.mp4">Save original 4K movie</a>
+<span id="progress" role="status"></span>
+<script src="movie.js" defer></script>
+</section>
+<section>
+<h2>Research poster</h2>
+<a href="Burgoon_poster.pdf"><img width="1680" height="1008" src="poster.png" alt="Open the full poster comparing atomic displacement in OVITO with electric field maps and line plots in ParaView (PDF)"></a>
+</section>
+<section>
+<h2>Poster and supporting materials</h2>
+<nav class="files" aria-label="PDF documents">
+<a href="Burgoon_poster.pdf"><span>Research poster</span><em>PDF · 40 × 24 in</em></a>
+<a href="Burgoon_companion.pdf"><span>Presenter, data and workflow</span><em>PDF · 1 page</em></a>
+<a href="Burgoon_comparison.pdf"><span>OVITO vs. ParaView by task</span><em>PDF · 1 page</em></a>
+<a href="Burgoon_supplement.pdf"><span>Both letter-size handouts</span><em>PDF · 2 pages</em></a>
+<a href="Burgoon_poster_and_supplement.pdf"><span>Poster and both handouts</span><em>PDF · 3 pages</em></a>
+</nav>
+</section>
+<footer>Indiana University · <a href="https://github.com/noogrub/sciviz-mosfet">Project repository</a></footer>
+</main>
 </body>
 </html>
